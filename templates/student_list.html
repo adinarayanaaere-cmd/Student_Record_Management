@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Student Records | Student Record Management System{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h2 mb-1">Student Records</h1>
+        <p class="text-secondary mb-0">
+            Total students:
+            <span class="badge text-bg-primary">{{ total_students }}</span>
+        </p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'students:add_student' %}">Add Student</a>
+</div>
+
+<form class="row g-2 mb-4" method="get" action="{% url 'students:student_list' %}" role="search">
+    <div class="col-sm-8 col-md-6">
+        <label class="visually-hidden" for="student-search">Search students</label>
+        <input class="form-control" id="student-search" name="q" type="search"
+               value="{{ query }}" placeholder="Search by student name or roll number">
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-outline-primary" type="submit">Search</button>
+        {% if query %}
+            <a class="btn btn-outline-secondary" href="{% url 'students:student_list' %}">Clear</a>
+        {% endif %}
+    </div>
+</form>
+
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">Roll Number</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Age</th>
+                    <th scope="col">Gender</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Marks</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                    <tr>
+                        <td>{{ student.roll_number }}</td>
+                        <td class="fw-medium">{{ student.student_name }}</td>
+                        <td>{{ student.age }}</td>
+                        <td>{{ student.get_gender_display }}</td>
+                        <td>{{ student.department }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.phone }}</td>
+                        <td>{{ student.marks }}</td>
+                        <td class="text-nowrap">
+                            <a class="btn btn-sm btn-outline-primary"
+                               href="{% url 'students:edit_student' student_id=student.pk %}">
+                                Edit
+                            </a>
+                            <form class="d-inline" method="post"
+                                  action="{% url 'students:delete_student' student_id=student.pk %}">
+                                {% csrf_token %}
+                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td class="text-center text-secondary py-5" colspan="9">
+                            {% if query %}
+                                No students found matching “{{ query }}”.
+                            {% else %}
+                                No student records yet. Add a student to get started.
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

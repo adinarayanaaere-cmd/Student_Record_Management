@@ -1,0 +1,162 @@
+:root {
+    --record-ink: #3b1115;
+    --record-muted: #64748b;
+    --record-primary: #b5121b;
+    --record-primary-dark: #8f0d15;
+    --record-surface: #ffffff;
+    --record-background: #fff1b8;
+    --record-border: #f1c8cb;
+}
+
+body {
+    background-color: var(--record-background);
+    background-image:
+        radial-gradient(rgb(181 18 27 / 16%) 1px, transparent 1.5px),
+        repeating-linear-gradient(
+            135deg,
+            #fff1b8 0,
+            #fff1b8 30px,
+            #f6dc76 30px,
+            #f6dc76 54px,
+            #c41620 54px,
+            #c41620 60px
+        );
+    background-size: 24px 24px, 100% 100%;
+    background-attachment: fixed;
+    color: var(--record-ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.navbar.bg-primary {
+    background-color: #850d15 !important;
+}
+
+.navbar .navbar-brand {
+    white-space: normal;
+}
+
+.navbar .nav-link {
+    color: #ffffff;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible {
+    color: #ffe4e6;
+}
+
+main.container {
+    width: 100%;
+}
+
+.text-secondary {
+    color: #5c3940 !important;
+}
+
+.card {
+    background-color: var(--record-surface);
+    border: 1px solid var(--record-border);
+    border-radius: 0.8rem;
+    color: var(--record-ink);
+}
+
+.card .text-secondary {
+    color: var(--record-muted) !important;
+}
+
+.table {
+    --bs-table-bg: var(--record-surface);
+    --bs-table-hover-bg: #fff1f2;
+}
+
+.table th {
+    color: var(--record-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.form-control,
+.form-select {
+    border-color: #cbd5e1;
+    border-radius: 0.5rem;
+    min-height: 2.75rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--record-primary);
+    box-shadow: 0 0 0 0.2rem rgb(181 18 27 / 18%);
+}
+
+.btn {
+    border-radius: 0.5rem;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: var(--record-primary);
+    border-color: var(--record-primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    background-color: var(--record-primary-dark);
+    border-color: var(--record-primary-dark);
+    color: #ffffff;
+}
+
+.btn-outline-primary {
+    border-color: var(--record-primary);
+    color: var(--record-primary);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus-visible {
+    background-color: var(--record-primary);
+    border-color: var(--record-primary);
+    color: #ffffff;
+}
+
+.btn-outline-secondary {
+    background-color: #ffffff;
+    border-color: #d9868c;
+    color: var(--record-primary-dark);
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus-visible {
+    background-color: #fff1f2;
+    border-color: var(--record-primary);
+    color: var(--record-primary-dark);
+}
+
+.badge.text-bg-primary {
+    background-color: #850d15 !important;
+}
+
+footer {
+    background-color: #850d15 !important;
+    border-color: #a92b33 !important;
+    color: #ffffff !important;
+    margin-top: 2rem;
+}
+
+footer .text-secondary {
+    color: #ffffff !important;
+}
+
+@media (max-width: 575.98px) {
+    .card-body {
+        padding: 1.25rem !important;
+    }
+
+    .table {
+        font-size: 0.9rem;
+    }
+}
